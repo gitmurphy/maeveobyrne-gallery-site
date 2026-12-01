@@ -46,15 +46,17 @@ export const MobileIcon = styled.div`
 	display: none;
 
 	@media screen and (max-width: 960px) {
-		display: block;
-		position: absolute;
-		top: 0;
-		right: 5%;
-		transform: translate(0, 60%);
+		/* a flex item of the container, so align-items centres it in the
+		   header exactly; line-height 0 drops the inline-svg baseline gap */
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		align-self: center;
+		line-height: 0;
 		font-size: 1.8rem;
 		cursor: pointer;
 		color: var(--marine);
-}
+	}
 `
 export const NavMenu = styled.ul`
 	display: flex;
@@ -75,6 +77,9 @@ export const NavMenu = styled.ul`
         width: 100%;
         height: 90vh;
         position: absolute;
+        /* without left it took its static position inside the padded
+           container and hung 5% off the right edge: sideways scroll on phones */
+        left: 0;
         top: ${({ $open }) => ($open ? "100%" : "-1000px")};
             opacity: 1;
             transition: all 0.2s ease;

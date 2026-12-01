@@ -82,6 +82,37 @@
     }
 }
 
+/* phones: both chips open and stretched across the bar. Side padding equals
+   the gap so the spacing reads as even; the type scales with the viewport so
+   the full email address fits down to a 320px screen. */
+@media (max-width: 600px) {
+    .contact-bar {
+        justify-content: stretch;
+        gap: 8px;
+        padding: 8px;
+        font-size: clamp(0.5625rem, 2.8vw, 0.8125rem);
+    }
+
+    .contact-chip {
+        flex: 1 1 auto;
+        min-width: 0;
+        justify-content: center;
+        padding: 6px 8px;
+    }
+
+    .contact-chip svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .contact-chip-label {
+        max-width: none;
+        opacity: 1;
+        margin-left: 6px;
+        text-overflow: ellipsis;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .contact-chip,
     .contact-chip-label {

@@ -22,3 +22,15 @@
     width: 100%;
     height: 100%;
 }
+
+/* phones and tablets: a 100vh cover crop on a portrait screen shows a narrow
+   vertical slice of a landscape painting. Size the hero to the painting's own
+   ratio instead, so its full width shows at its true proportions, and stop
+   pulling it up under the (opaque) header, which would hide the top strip. */
+@media (max-width: 960px) {
+    .hero-container {
+        height: auto;
+        aspect-ratio: 3334 / 1993;
+        margin-top: calc(-1 * var(--page-top));
+    }
+}

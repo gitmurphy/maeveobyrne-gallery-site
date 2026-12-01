@@ -18,7 +18,11 @@ function BlogSection() {
                 nodes {
                     base
                     childImageSharp {
-                        gatsbyImageData(placeholder: BLURRED, layout: FULL_WIDTH)
+                        gatsbyImageData(
+                            placeholder: BLURRED
+                            layout: CONSTRAINED
+                            width: 520
+                        )
                     }
                 }
             }
@@ -39,15 +43,15 @@ function BlogSection() {
                     <Card.Body>
                         <Card.Header className="text-center border-0">"Lost and Found" A New Collection of Paintings.</Card.Header>
                         <Row>
-                            <Col lg={5} md={12}>
-                                <div className="plate">
+                            <Col lg={4} md={12}>
+                                <div className="plate blog-plate">
                                     <GatsbyImage
                                         image={byFile["lost_and_found_thumb.jpg"]}
                                         alt="Paintings from the Lost and Found collection"
                                     />
                                 </div>
                             </Col>
-                            <Col lg={7} md={12}>
+                            <Col lg={8} md={12}>
                             <Card.Text className="blog-text">
                                 The work in this new collection of paintings 'lost and found', was created during Covid when I found the luxury
                                 of time to do what I love, painting and printmaking. Both my kitchen table and back garden became my studio and
@@ -69,15 +73,15 @@ function BlogSection() {
                     <Card.Body>
                         <Card.Header className="text-center border-0">"Maeve's mana from Hawaii" An article written in the Irish Examiner by Des O'Sullivan</Card.Header>
                         <Row>
-                            <Col lg={5} md={12}>
-                                <div className="plate">
+                            <Col lg={4} md={12}>
+                                <div className="plate blog-plate blog-plate-scan">
                                     <GatsbyImage
                                         image={byFile["maeve_examiner_article.png"]}
                                         alt="Maeve's mana from Hawaii, Irish Examiner article by Des O'Sullivan"
                                     />
                                 </div>
                             </Col>
-                            <Col lg={7} md={12}>
+                            <Col lg={8} md={12}>
                             <Card.Text className="blog-text">
                                 LOOKING at Maeve O'Byrne's paintings you wonder, how did she ever manage to drag herself away from Hawaii. Infused 
                                 with colour and light, they radiate contentment and good cheer. She loves it there and it shows in the work now hanging 

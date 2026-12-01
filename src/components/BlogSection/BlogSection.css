@@ -12,3 +12,44 @@
     max-width: 100%;
     height: auto;
 }
+
+/*
+ * The text column sits alongside the plate, so it needs to clear the card
+ * header rather than butting straight up against it.
+ */
+.blog-text {
+    padding-top: 24px;
+}
+
+@media screen and (max-width: 991px) {
+    /* Stacked under the plate at this width, so the gap comes from the image. */
+    .blog-text {
+        padding-top: 20px;
+    }
+}
+
+/*
+ * Both cards use one plate width so the two images line up down the page.
+ */
+.blog-plate {
+    max-width: 300px;
+    /* Top gap matches .blog-text so the plate and the paragraphs start level. */
+    margin: 24px auto 0;
+}
+
+/*
+ * The Examiner article is only 205px wide at source. The mat matches the
+ * other card, but the scan itself stays at its native size rather than
+ * being upscaled into a blur.
+ */
+.blog-plate-scan .gatsby-image-wrapper {
+    max-width: 205px;
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 991px) {
+    .blog-plate {
+        max-width: 260px;
+        margin-top: 20px;
+    }
+}
